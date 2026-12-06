@@ -3414,39 +3414,32 @@ body:has(#eia-menu-ouvert:checked) .eia-retour {
 
 .eia-groupe-carte.eia-groupe-s,
 .eia-formule-item.eia-groupe-s {
-  background: #c9c5bc;
+  background: #7398d2;
   border-color: transparent;
 }
 
 .eia-groupe-carte.eia-groupe-g,
 .eia-formule-item.eia-groupe-g {
-  background: #5c5967;
+  background: #e9c544;
   border-color: transparent;
 }
 
 .eia-groupe-carte.eia-groupe-e,
 .eia-formule-item.eia-groupe-e {
-  background: #14121c;
+  background: #7fbf66;
   border-color: transparent;
 }
 
 .eia-groupe-carte.eia-groupe-s,
-.eia-formule-item.eia-groupe-s .eia-formule-type,
-.eia-formule-item.eia-groupe-s .eia-formule-val {
-  color: #14121c;
-}
-
 .eia-groupe-carte.eia-groupe-g,
 .eia-groupe-carte.eia-groupe-e,
+.eia-formule-item.eia-groupe-s .eia-formule-type,
+.eia-formule-item.eia-groupe-s .eia-formule-val,
 .eia-formule-item.eia-groupe-g .eia-formule-type,
 .eia-formule-item.eia-groupe-g .eia-formule-val,
 .eia-formule-item.eia-groupe-e .eia-formule-type,
 .eia-formule-item.eia-groupe-e .eia-formule-val {
-  color: #ffffff;
-}
-
-.eia-groupe-carte.eia-groupe-e {
-  box-shadow: inset 0 -3px 0 var(--rouge);
+  color: #14121c;
 }
 
 .eia-groupe-voitures li {
