@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réservation - Circuit EIA Pont-l'Évêque</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="eia-fond-pilotage">
+<input type="checkbox" id="eia-menu-ouvert" class="eia-menu-case">
+<header class="eia-barre">
+<label for="eia-menu-ouvert" class="eia-menu-bouton" aria-label="Menu"><span class="eia-burger"></span></label>
+<a class="eia-logo" href="index.html">EIA</a>
+<div class="eia-raccourcis">
+<a href="#">Panier</a>
+<a class="eia-cache-mobile" href="#">Mon compte</a>
+</div>
+</header>
+<a class="eia-retour" href="index.html">Retour</a>
+<nav class="eia-menu">
+<div class="eia-menu-groupe">
+<a href="index.html">Accueil</a>
+</div>
+<div class="eia-menu-groupe">
+<p class="eia-menu-titre">Pilotage auto</p>
+<a href="pilotage.html">Stages de pilotage</a>
+<a href="voitures.html">Nos voitures</a>
+<a href="deroulement.html">Déroulement d'un stage</a>
+<a href="coaching.html">Coaching voiture perso</a>
+<a href="securite.html">Stages de sécurité</a>
+</div>
+<div class="eia-menu-groupe">
+<p class="eia-menu-titre">Karting et loisirs</p>
+<a href="karting.html">Karting</a>
+<a href="endurance.html">Courses d'endurance</a>
+<a href="formules-duo.html">Formules duo</a>
+<a href="quad-buggy.html">Quad et buggy</a>
+<a href="laser-game.html">Laser game en forêt</a>
+</div>
+<div class="eia-menu-groupe">
+<p class="eia-menu-titre">Offrir</p>
+<a href="cheques-cadeaux.html">Chèques cadeaux</a>
+</div>
+<div class="eia-menu-groupe">
+<p class="eia-menu-titre">Professionnels</p>
+<a href="entreprises.html">Séminaires et team building</a>
+</div>
+<div class="eia-menu-groupe">
+<p class="eia-menu-titre">Le circuit</p>
+<a href="installations.html">Circuits et installations</a>
+<a href="infos-pratiques.html">Informations pratiques</a>
+<a href="infos-boutique.html">Informations boutique</a>
+<a href="contact.html">Contact</a>
+</div>
+</nav>
+<main class="eia-principal">
+<section class="eia-entete-page">
+<div class="eia-conteneur">
+<p class="eia-surtitre">Réservation</p>
+<h1>Choisissez votre créneau</h1>
+<p>Sélectionnez une date puis un horaire. Votre créneau est confirmé tout de suite, il ne reste plus qu'à payer.</p>
+</div>
+</section>
+<section class="eia-section">
+<div class="eia-conteneur">
+<div class="eia-resa" id="eia-resa-formulaire">
+<div class="eia-resa-prestation">
+<p class="eia-surtitre">Votre prestation</p>
+<h2 id="eia-resa-nom">Stage de pilotage</h2>
+<p class="eia-prix" id="eia-resa-prix"></p>
+<div class="eia-resa-choix" id="eia-resa-choix">
+<div class="eia-resa-options" id="eia-resa-options"></div>
+<div class="eia-resa-quantite" id="eia-resa-quantite">
+<span>Quantité</span>
+<button type="button" class="eia-qte-bouton" id="eia-qte-moins" aria-label="Retirer">−</button>
+<output id="eia-qte">1</output>
+<button type="button" class="eia-qte-bouton" id="eia-qte-plus" aria-label="Ajouter">+</button>
+</div>
+</div>
+</div>
+<div class="eia-resa-grille">
+<div class="eia-calendrier">
+<div class="eia-cal-entete">
+<button type="button" class="eia-cal-fleche" id="eia-cal-prec" aria-label="Mois précédent">‹</button>
+<p class="eia-cal-mois" id="eia-cal-mois">Décembre 2026</p>
+<button type="button" class="eia-cal-fleche" id="eia-cal-suiv" aria-label="Mois suivant">›</button>
+</div>
+<div class="eia-cal-semaine"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+<div class="eia-cal-jours" id="eia-cal-jours"></div>
+<ul class="eia-cal-legende">
+<li><span class="eia-pastille eia-pastille-libre"></span>Disponible</li>
+<li><span class="eia-pastille eia-pastille-choisi"></span>Votre choix</li>
+<li><span class="eia-pastille eia-pastille-complet"></span>Complet ou passé</li>
+</ul>
+</div>
+<div class="eia-resa-horaires">
+<h3 id="eia-creneaux-titre">Horaires disponibles</h3>
+<div class="eia-creneaux" id="eia-creneaux"></div>
+<p class="eia-texte-doux">Arrivée 30 min avant l'horaire pour l'accueil et le briefing.</p>
+</div>
+</div>
+<div class="eia-resa-pied">
+<p class="eia-resa-recap" id="eia-resa-recap">Choisissez une date dans le calendrier.</p>
+<button type="button" class="eia-bouton" id="eia-resa-reserver" disabled>Réserver ce créneau</button>
+</div>
+</div>
+<div class="eia-resa-confirmation" id="eia-resa-confirmation" hidden>
+<p class="eia-resa-coche">✓</p>
+<h2>Créneau confirmé</h2>
+<p id="eia-resa-confirm-texte"></p>
+<p class="eia-texte-doux">Votre créneau est bloqué pendant 15 minutes, le temps de régler votre commande.</p>
+<div class="eia-boutons">
+<a class="eia-bouton" id="eia-resa-payer" href="#">Payer ma réservation</a>
+<button type="button" class="eia-bouton eia-bouton-contour" id="eia-resa-modifier">Modifier</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="eia-pied">
+<div class="eia-pied-bandeau">
+<span>Paiement sécurisé CB / PayPal</span>
+<span>Bons téléchargeables</span>
+<span>Bons valables 1 an</span>
+<span>Sur réservation</span>
+</div>
+<div class="eia-conteneur">
+<div class="eia-pied-contenu">
+<div>
+<a class="eia-pied-logo" href="index.html"></a>
+<p>Circuit automobile EIA<br>138 route du Lac, 14130 Pont-l'Évêque<br>02 31 64 39 01 · contact@eia.fr</p>
+</div>
+<div>
+<h3>Activités</h3>
+<ul>
+<li><a href="pilotage.html">Stages de pilotage</a></li>
+<li><a href="karting.html">Karting</a></li>
+<li><a href="endurance.html">Courses d'endurance</a></li>
+<li><a href="quad-buggy.html">Quad et buggy</a></li>
+<li><a href="laser-game.html">Laser game</a></li>
+</ul>
+</div>
+<div>
+<h3>Infos</h3>
+<ul>
+<li><a href="cheques-cadeaux.html">Chèques cadeaux</a></li>
+<li><a href="entreprises.html">Entreprises</a></li>
+<li><a href="infos-pratiques.html">Informations pratiques</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div>
+<h3>Légal</h3>
+<ul>
+<li><a href="mentions-legales.html">Mentions légales</a></li>
+<li><a href="confidentialite.html">Confidentialité</a></li>
+<li><a href="cgv.html">Conditions générales de vente</a></li>
+</ul>
+</div>
+</div>
+<p class="eia-pied-bas">© 2026 Circuit automobile EIA · Pont-l'Évêque, Normandie</p>
+</div>
+</footer>
+<script src="script.js"></script>
+<script src="reservation.js"></script>
+
+</body>
+</html>
