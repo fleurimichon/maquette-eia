@@ -4085,4 +4085,248 @@ html body.eia-accueil {
     transform: scale(1.07);
   }
 }
+.eia-p2 .eia-p2-diapo::after,
+.eia-tuile::before {
+  background: none !important;
+}
+
+.eia-p2 h1,
+.eia-p2 .eia-une-lieu,
+.eia-p2-legendes span,
+.eia-tuile-nom,
+.eia-tuile-sur {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .6), 0 4px 28px rgba(0, 0, 0, .5);
+}
+
+html body .eia-section-titre,
+html body .eia-tete,
+html body .eia-compteurs,
+html body .eia-formules-consigne,
+html body .eia-petit-titre,
+html body .eia-section > .eia-conteneur > p,
+html body .eia-bloc {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html body .eia-section-titre {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: auto;
+  max-width: none;
+  margin-bottom: 24px;
+  padding: 0;
+}
+
+html body .eia-section-titre::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(20, 18, 28, .25);
+}
+
+html body .eia-section-titre h2,
+.eia-cheque-formules h2 {
+  margin: 0;
+  color: #14121c;
+  font-family: "Exo 2", var(--police-titre);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+html body .eia-tete {
+  padding: 0;
+}
+
+html body .eia-tete .eia-section-titre {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+html body .eia-formules-consigne,
+html body .eia-section > .eia-conteneur > p {
+  width: auto;
+  padding: 0;
+}
+
+html body .eia-petit-titre {
+  padding: 0;
+  color: var(--texte-doux);
+}
+
+html body .eia-compteurs {
+  padding: 8px 0;
+}
+
+html body .eia-bloc {
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid #14121c;
+}
+
+body:not(.eia-accueil)::before {
+  content: none;
+}
+
+.eia-entete-page:not(:has(.eia-cheque-tete)) {
+  margin-top: calc(-1 * var(--haut-barre));
+  padding: calc(var(--haut-barre) + 48px) 0 36px;
+  background: linear-gradient(180deg, rgba(7, 6, 13, .55) 0, rgba(7, 6, 13, .2) 45%, rgba(7, 6, 13, .55) 100%), var(--photo-fond) center / cover no-repeat;
+}
+
+html body .eia-entete-page .eia-conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  padding: 0 20px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.eia-entete-page:not(:has(.eia-cheque-tete)) h1,
+.eia-entete-page:not(:has(.eia-cheque-tete)) p {
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .55), 0 4px 24px rgba(0, 0, 0, .45);
+}
+
+.eia-entete-page:not(:has(.eia-cheque-tete)) p {
+  max-width: 720px;
+  font-size: 1.05rem;
+}
+
+.eia-entete-page .eia-entete-liste {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 28px 0 0;
+  font-family: "Exo 2", var(--police-titre);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .55);
+}
+
+.eia-entete-page .eia-entete-liste::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, .6);
+}
+
+.eia-entete-page:has(.eia-cheque-tete) {
+  padding-top: 24px;
+}
+
+.eia-cheque-formules h2 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.eia-cheque-formules h2::after {
+  content: "";
+  flex: 1;
+  min-width: 40px;
+  height: 1px;
+  background: rgba(20, 18, 28, .25);
+}
+
+.eia-cheque-formules {
+  border-top: 0;
+}
+
+.eia-formule,
+.eia-formules .eia-formule {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(20, 18, 28, .15);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.eia-formule-ou {
+  display: none;
+}
+
+.eia-formule-titre {
+  font-family: "Exo 2", var(--police-titre);
+  font-style: italic;
+  color: #14121c;
+}
+
+@media (min-width: 48rem) {
+  .eia-formule,
+  .eia-formules .eia-formule {
+    border-left: 0;
+  }
+
+  .eia-formule-liste:not(.eia-formule-liste-2):not(.eia-formule-liste-3) {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+  }
+}
+
+@media (min-width: 60rem) {
+  .eia-voiture-hero .eia-conteneur {
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .eia-voiture-hero .eia-conteneur,
+  .eia-voiture-hero .eia-conteneur * {
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .6), 0 4px 24px rgba(0, 0, 0, .45);
+  }
+}
+@media (min-width: 60rem) {
+  .eia-voiture-hero .eia-voiture-chiffres > * {
+    background: rgba(7, 6, 13, .45);
+    border-color: rgba(255, 255, 255, .45);
+    text-shadow: none;
+  }
+}
+
+html body .eia-etapes li {
+  background: none;
+  border: 0;
+  border-left: 2px solid #14121c;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html body .eia-infos {
+  background: none;
+  border: 0;
+  border-top: 1px solid rgba(20, 18, 28, .25);
+  border-bottom: 1px solid rgba(20, 18, 28, .25);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html body .eia-infos > * {
+  background: none;
+}
+
+body:has(.eia-cheque-tete)::before {
+  content: "";
+  height: calc(var(--haut-barre) + 80px);
+  background: linear-gradient(180deg, rgba(7, 6, 13, .5) 0, rgba(7, 6, 13, .25) 50%, #e2e0d9 100%), var(--photo-fond) center 40% / cover no-repeat;
+}
 
