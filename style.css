@@ -3840,40 +3840,101 @@ body.eia-page-voiture::before {
   text-transform: uppercase;
 }
 .eia-p2 .eia-p2-contenu h1 {
-  margin-bottom: 18px;
+  margin-bottom: 28px;
 }
 
 .eia-p2-legendes {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--haut-barre) + 18px);
+  right: 20px;
+  left: 20px;
   display: grid;
-  margin: 0 0 26px;
+}
+
+@media (min-width: 60rem) {
+  .eia-p2-legendes {
+    top: 34%;
+    right: max(36px, calc((100% - var(--largeur)) / 2 + 20px));
+    left: auto;
+  }
+
+  .eia-p2-legendes span {
+    justify-self: end !important;
+    align-items: flex-end !important;
+    text-align: right;
+  }
+
+  .eia-p2-legendes span b {
+    font-size: clamp(2.2rem, 4.2vw, 3.6rem) !important;
+  }
+
+  .eia-p2-legendes span::after {
+    align-self: flex-end;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 31.25rem) {
+  .eia-p2-legendes {
+    display: none;
+  }
 }
 
 .eia-p2-legendes span {
   grid-area: 1 / 1;
+  justify-self: start;
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   color: #ffffff;
   font-size: clamp(.95rem, 1.6vw, 1.15rem);
-  font-weight: 600;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+  font-weight: 500;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .7);
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity .6s ease, transform .6s ease;
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-24px);
+  transition: opacity .3s ease, clip-path 0s .3s, transform 0s .3s;
 }
 
-.eia-p2-legendes span::before {
+.eia-p2-legendes span b {
+  font-family: "Exo 2", var(--police-titre);
+  font-size: clamp(1.9rem, 3.2vw, 2.4rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+
+.eia-p2-legendes span::after {
   content: "";
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
+  width: 0;
+  height: 3px;
+  margin-top: 10px;
   background: #ffffff;
-  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
 }
 
 .eia-p2-legendes span.eia-actif {
   opacity: 1;
+  clip-path: inset(0 -20px -20px 0);
   transform: none;
+  transition: opacity .2s ease, clip-path .8s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.eia-p2-legendes span.eia-actif::after {
+  animation: eia-p2-legende 2s linear forwards;
+}
+
+.eia-p2-legendes span:nth-child(-n+2).eia-actif::after {
+  animation-duration: 3s;
+}
+
+@keyframes eia-p2-legende {
+  to {
+    width: 100%;
+  }
 }
 html body.eia-accueil {
   background-image: none;
@@ -3929,5 +3990,99 @@ html body.eia-accueil {
 }
 .eia-tuile-sur {
   color: #ffffff;
+}
+.eia-tuile::after {
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: #ffffff;
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .5));
+}
+
+.eia-tuile:hover::after {
+  background: var(--rouge);
+  transform: translateX(5px);
+}
+.eia-tuile img {
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .5s ease;
+}
+
+.eia-tuile-detour {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: center / cover no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.eia-detour-karting {
+  background-image: url("tuile-karting-detour.webp");
+}
+
+.eia-detour-pilotage {
+  background-image: url("tuile-pilotage-detour.webp");
+}
+
+.eia-tuile-plus {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 40rem) {
+  .eia-tuile-plus {
+    position: absolute;
+    top: 58px;
+    right: 18px;
+    left: 18px;
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+  }
+
+  .eia-tuile-plus span {
+    padding-left: 12px;
+    border-left: 3px solid #ffffff;
+    color: #ffffff;
+    font-family: var(--police-titre);
+    font-size: clamp(.9rem, 1.25vw, 1.1rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+
+  .eia-tuile:hover .eia-tuile-plus span {
+    opacity: 1;
+    transform: none;
+  }
+
+  .eia-tuile:hover .eia-tuile-plus span:nth-child(2) {
+    transition-delay: .07s;
+  }
+
+  .eia-tuile:hover .eia-tuile-plus span:nth-child(3) {
+    transition-delay: .14s;
+  }
+
+  .eia-tuile:hover .eia-tuile-plus span:nth-child(4) {
+    transition-delay: .21s;
+  }
+
+  .eia-tuile:has(.eia-tuile-detour):hover img {
+    filter: grayscale(1) brightness(.6);
+  }
+
+  .eia-tuile:hover .eia-tuile-detour {
+    opacity: 1;
+    transform: scale(1.07);
+  }
 }
 
