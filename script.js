@@ -76,3 +76,17 @@
 
   setTimeout(suivant, 3000);
 })();
+
+document.querySelectorAll(".eia-defile-cadre").forEach(function (cadre) {
+  var defile = cadre.querySelector(".eia-defile");
+  function pas() {
+    var c = defile.querySelector(".eia-carte");
+    return c ? c.getBoundingClientRect().width + 16 : 300;
+  }
+  cadre.querySelector(".eia-defile-prec").addEventListener("click", function () {
+    defile.scrollBy({ left: -pas(), behavior: "smooth" });
+  });
+  cadre.querySelector(".eia-defile-suiv").addEventListener("click", function () {
+    defile.scrollBy({ left: pas(), behavior: "smooth" });
+  });
+});

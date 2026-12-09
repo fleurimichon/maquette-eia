@@ -1341,7 +1341,7 @@ body.eia-voiture-caterham-super-seven {
 }
 
 body.eia-voiture-bapteme-lotus-exige {
-  --photo-voiture: url("bapteme-lotus-exige.jpg");
+  --photo-voiture: url("cheque-open.jpg");
 }
 
 .eia-resa,
@@ -4479,3 +4479,275 @@ body:not(.eia-accueil):not(.eia-page-voiture) .eia-logo {
     min-height: 100px;
   }
 }
+
+html body,
+html body[class] {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #d9d7d1 0, #efeeea 220px, #ffffff 560px);
+  background-repeat: no-repeat;
+}
+
+.eia-formules .eia-formule {
+  padding: 0;
+}
+
+.eia-formules .eia-formule-titre {
+  padding: 14px 12px 2px;
+}
+
+.eia-formules .eia-formule-liste {
+  padding: 8px 16px;
+  gap: 8px;
+}
+
+.eia-formules .eia-formule-item {
+  min-height: 64px;
+  padding: 10px 22px;
+  gap: 2px;
+}
+
+.eia-formules .eia-formule-type {
+  font-size: .95rem;
+}
+
+.eia-formules .eia-formule-val {
+  font-size: .92rem;
+  line-height: 1.3;
+}
+
+.eia-formules .eia-formule-plus {
+  margin: -2px 0;
+  font-size: 2.4rem;
+}
+
+.eia-formules .eia-formule-resa {
+  margin: 8px 16px 14px;
+  padding: 11px;
+}
+
+@media (min-width: 48rem) {
+  .eia-formules .eia-formule {
+    grid-template-columns: 130px 1fr 170px;
+  }
+
+  .eia-formules .eia-formule-titre {
+    padding: 0 8px;
+  }
+
+  .eia-formules .eia-formule-liste,
+  .eia-formules .eia-formule-liste:not(.eia-formule-liste-2):not(.eia-formule-liste-3) {
+    grid-template-columns: 236px;
+    justify-content: center;
+    padding: 10px 0;
+    gap: 6px;
+  }
+
+  .eia-formules .eia-formule-liste-2 {
+    grid-template-columns: 236px 40px 236px;
+  }
+
+  .eia-formules .eia-formule-liste-3 {
+    grid-template-columns: 236px 40px 236px 40px 236px;
+  }
+
+  .eia-formules .eia-formule-item {
+    min-height: 62px;
+    padding: 8px 20px;
+  }
+
+  .eia-formules .eia-formule-resa {
+    margin: 0 18px 0 10px;
+  }
+}
+
+.eia-formule-item.eia-groupe-s,
+.eia-groupe-carte.eia-groupe-s {
+  background: #a9c4ec;
+}
+
+.eia-formule-item.eia-groupe-g,
+.eia-groupe-carte.eia-groupe-g {
+  background: #f5da82;
+}
+
+.eia-formule-item.eia-groupe-e,
+.eia-groupe-carte.eia-groupe-e {
+  background: #a8d99c;
+}
+
+.eia-cheque-tete .eia-surtitre {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.eia-cheque-tete .eia-surtitre::after {
+  content: none;
+}
+
+@media (min-width: 60rem) {
+  .eia-cheque-tete {
+    align-items: stretch;
+  }
+
+  .eia-cheque-tete img {
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  .eia-cheque-tete > div > :first-child {
+    margin-top: 0;
+  }
+
+  .eia-cheque-tete .eia-boutons {
+    margin-bottom: 0;
+  }
+}
+
+a.eia-carte .eia-carte-pied::after,
+a.eia-carte:hover .eia-carte-pied::after {
+  content: "";
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  background: #14121c;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17M13 5l7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background .25s ease, transform .25s ease;
+}
+
+a.eia-carte:hover .eia-carte-pied::after {
+  background: var(--rouge);
+  transform: translateX(5px);
+}
+
+@media (min-width: 48rem) {
+  .eia-formules .eia-formule-item {
+    min-height: 64px;
+    padding: 8px 14px;
+  }
+
+  .eia-formules .eia-formule-type {
+    font-size: .85rem;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+
+  .eia-formules .eia-formule-val {
+    font-size: .88rem;
+    white-space: nowrap;
+  }
+}
+
+.eia-detour-quad {
+  background-image: url("tuile-quad-detour.webp");
+}
+
+.eia-detour-laser {
+  background-image: url("tuile-laser-detour.webp");
+}
+
+.eia-detour-duo {
+  background-image: url("tuile-duo-detour.webp");
+}
+
+.eia-detour-coaching {
+  background-image: url("tuile-coaching-detour.webp");
+}
+
+.eia-detour-cheques {
+  background-image: url("tuile-cheques-detour.webp");
+}
+
+.eia-detour-entreprises {
+  background-image: url("tuile-entreprises-detour.webp");
+}
+
+@media (hover: hover) and (min-width: 40rem) {
+  .eia-tuile:not(.eia-tuile-grande) .eia-tuile-plus {
+    top: 50px;
+    right: 14px;
+    left: 14px;
+    gap: 6px;
+  }
+
+  .eia-tuile:not(.eia-tuile-grande) .eia-tuile-plus span {
+    padding-left: 9px;
+    border-left-width: 2px;
+    font-size: .8rem;
+  }
+}
+.eia-voiture-hero .eia-voiture-chiffres .eia-prix,
+.eia-voiture-hero .eia-voiture-chiffres .eia-prix small {
+  color: #fff !important;
+}
+.eia-defile-cadre {
+  position: relative;
+}
+.eia-defile {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 2px;
+  padding: 4px 2px 18px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.eia-defile > .eia-carte {
+  flex: 0 0 78%;
+  scroll-snap-align: start;
+}
+.eia-defile-fleche {
+  display: none;
+}
+@media (min-width: 40rem) {
+  .eia-defile > .eia-carte {
+    flex-basis: calc((100% - 32px) / 2.4);
+  }
+}
+@media (min-width: 60rem) {
+  .eia-defile > .eia-carte {
+    flex-basis: calc((100% - 48px) / 3.5);
+  }
+  .eia-defile-fleche {
+    display: block;
+    position: absolute;
+    top: 38%;
+    z-index: 3;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: #14121c;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  }
+  .eia-defile-fleche::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 12px;
+    height: 12px;
+    border-top: 3px solid #fff;
+    border-right: 3px solid #fff;
+  }
+  .eia-defile-prec {
+    left: -24px;
+  }
+  .eia-defile-prec::after {
+    transform: translateX(2px) rotate(-135deg);
+  }
+  .eia-defile-suiv {
+    right: -24px;
+  }
+  .eia-defile-suiv::after {
+    transform: translateX(-2px) rotate(45deg);
+  }
+  .eia-defile-fleche:hover {
+    background: var(--rouge);
+  }
+}
+

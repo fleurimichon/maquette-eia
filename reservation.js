@@ -3,6 +3,7 @@
   var nom = params.get("p") || "Stage de pilotage";
   var prix = params.get("prix");
   var avecCheque = params.get("cheque") === "1";
+  var fixe = params.get("fixe");
   var options = (params.get("o") || "").split("|").filter(Boolean).map(function (x) {
     var t = x.split("~");
     return { nom: t[0], prix: Number(t[1]) };
@@ -110,7 +111,10 @@
   }
 
   function majRecap() {
-    if (jourChoisi && heureChoisie) {
+    if (fixe) {
+      elRecap.textContent = texteChoix() + " · " + fixe + (avecCheque || !options.length ? "" : " · " + total() + " €");
+      elReserver.disabled = false;
+    } else if (jourChoisi && heureChoisie) {
       elRecap.textContent = texteChoix() + " · " + texteDate(jourChoisi) + " à " + heureChoisie + (avecCheque || !options.length ? "" : " · " + total() + " €");
       elReserver.disabled = false;
     } else if (jourChoisi) {
@@ -192,7 +196,7 @@
   });
 
   elReserver.addEventListener("click", function () {
-    elConfirmTexte.textContent = texteChoix() + ", le " + texteDate(jourChoisi) + " à " + heureChoisie + (avecCheque || !options.length ? "." : ". Total : " + total() + " €.");
+    elConfirmTexte.textContent = fixe ? texteChoix() + ", le " + fixe + (avecCheque || !options.length ? "." : ". Total : " + total() + " €.") : texteChoix() + ", le " + texteDate(jourChoisi) + " à " + heureChoisie + (avecCheque || !options.length ? "." : ". Total : " + total() + " €.");
     elFormulaire.hidden = true;
     elConfirmation.hidden = false;
     elConfirmation.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -203,6 +207,10 @@
     elFormulaire.hidden = false;
   });
 
+  if (fixe) {
+    document.querySelector(".eia-resa-grille").style.display = "none";
+    elReserver.textContent = "Inscrire mon équipe";
+  }
   afficherOptions();
   majPrix();
   afficherMois();
